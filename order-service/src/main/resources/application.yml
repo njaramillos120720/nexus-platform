@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nexus_core
+    username: nexus_admin
+    password: nexus_password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: orders
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: nexus_admin
+    password: nexus_password

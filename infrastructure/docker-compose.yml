@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: nexus-postgres
+    environment:
+      POSTGRES_USER: nexus_admin
+      POSTGRES_PASSWORD: nexus_password
+      POSTGRES_DB: nexus_core
+    ports:
+      - "5432:5432"
+
+  mongodb:
+    image: mongo:8
+    container_name: nexus-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: nexus_admin
+      MONGO_INITDB_ROOT_PASSWORD: nexus_password
+    ports:
+      - "27017:27017"
+
+  redis:
+    image: redis:7-alpine
+    container_name: nexus-redis
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    container_name: nexus-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: nexus_admin
+      RABBITMQ_DEFAULT_PASS: nexus_password
+    ports:
+      - "5672:5672"
+      - "15672:15672" # Panel web en http://localhost:15672
