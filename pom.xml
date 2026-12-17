@@ -19,6 +19,7 @@
         <module>common-events</module>
         <module>order-service</module>
         <module>payment-engine-service</module>
+        <module>supplier-integration-gateway</module>
     </modules>
 
     <properties>
