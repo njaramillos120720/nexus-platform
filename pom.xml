@@ -21,6 +21,7 @@
         <module>payment-engine-service</module>
         <module>supplier-integration-gateway</module>
         <module>audit-batch-service</module>
+        <module>api-gateway</module>
     </modules>
 
     <properties>

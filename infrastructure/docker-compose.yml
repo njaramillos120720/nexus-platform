@@ -33,3 +33,13 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672" # Panel web en http://localhost:15672
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: nexus-keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8090:8080"
