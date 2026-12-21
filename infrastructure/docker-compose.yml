@@ -43,3 +43,8 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin
     ports:
       - "8090:8080"
+  zipkin:
+    image: openzipkin/zipkin:latest
+    container_name: nexus-zipkin
+    ports:
+      - "9411:9411"

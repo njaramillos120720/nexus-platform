@@ -14,7 +14,18 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Nexus Commerce &amp; Pay Platform</name>
+    <dependencies>
+        <!-- Observabilidad: Health Checks + Trazabilidad Distribuida con Zipkin -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-zipkin</artifactId>
+        </dependency>
 
+    </dependencies>
     <modules>
         <module>common-events</module>
         <module>order-service</module>
