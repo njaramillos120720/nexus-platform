@@ -194,4 +194,4 @@ Envía una petición protegida con el `access_token` obtenido y una llave de ide
 *Senior Java Backend & Microservices Architect*
 
 * **Especialidad:** Java (8-11-17-21–25), Spring Boot, Spring Cloud, Arquitecturas Orientadas a Eventos (EDA), Arquitectura Hexagonal (DDD), Integraciones Legacy (SOAP/REST) y Sistemas Financieros de Alta Disponibilidad.
-* **Contacto / Portafolio:** Disponible en [GitHub](https://github.com/njaramillos120720) y [LinkedIn](www.linkedin.com/in/nicolas-jaramillo-sanchez).
+* **Contacto / Portafolio:** Disponible en [GitHub](https://github.com/njaramillos120720) y [LinkedIn](https://www.linkedin.com/in/nicolas-jaramillo-sanchez).
