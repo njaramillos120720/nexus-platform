@@ -1,0 +1,403 @@
+{
+  "info": {
+    "_postman_id": "29ebfe92-2584-49f8-b50f-4964e44bd4f9",
+    "name": "Nexus Commerce & Pay",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "13585742"
+  },
+  "item": [
+    {
+      "name": "Phase 1 - Orders & Payments",
+      "item": [
+        {
+          "name": "Create Order (Async)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "Indica que enviamos JSON"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "order-dlq-005",
+                "description": "Llave única para evitar cobros duplicados"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerId\": \"CUST-003\",\r\n  \"amount\": 99.00,\r\n  \"currency\": \"USD\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gatewayUrl}}/api/orders",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check Order Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Phase 2 - Gateway de Integración",
+      "item": [
+        {
+          "name": "Ask Stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/suppliers/stock/SERUM-001",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                "stock",
+                "SERUM-001"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Phase 3 Audit batch",
+      "item": [
+        {
+          "name": "Audit Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/audit/events/{{orderId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "audit",
+                "events",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Conciliacion",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"jobName\": \"dailySettlementJob\",\r\n  \"status\": \"COMPLETED\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gatewayUrl}}/api/audit/batch/reconcile",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "audit",
+                "batch",
+                "reconcile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "conciliacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/audit/batch/settlements",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "audit",
+                "batch",
+                "settlements"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Phase 4 Gateway de entrada",
+      "item": [
+        {
+          "name": "Batch conciliacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/audit/batch/settlements",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "audit",
+                "batch",
+                "settlements"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.access_token) {",
+                  "    pm.collectionVariables.set(\"token\", response.access_token);",
+                  "    console.log(\"Token JWT guardado automáticamente en jwt_token\");",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "nexus-client"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "G5i4bT9mQPV8n69A0CPZp4V5ApGQ9U9l"
+                },
+                {
+                  "key": "username",
+                  "value": "nicolas"
+                },
+                {
+                  "key": "password",
+                  "value": "1234"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/nexus-realm/protocol/openid-connect/token",
+              "host": [
+                "{{keycloak_url}}"
+              ],
+              "path": [
+                "realms",
+                "nexus-realm",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Order (Async)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.id) {",
+                  "    pm.collectionVariables.set(\"orderId\", response.id);",
+                  "    console.log(\"Order ID guardado automáticamente:\", response.id);",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "Indica que enviamos JSON"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "gateway-e2e-003",
+                "description": "Llave única para evitar cobros duplicados"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customerId\": \"NICOLAS-001\",\r\n  \"amount\": 500.00,\r\n  \"currency\": \"USD\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gatewayUrl}}/api/orders",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check Order Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Phase 5",
+      "item": [
+        {
+          "name": "Actuator Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/actuator/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "gatewayUrl",
+      "value": ""
+    },
+    {
+      "key": "order_url",
+      "value": ""
+    },
+    {
+      "key": "payment_url",
+      "value": ""
+    },
+    {
+      "key": "supplier_url",
+      "value": ""
+    },
+    {
+      "key": "audit_url",
+      "value": ""
+    },
+    {
+      "key": "keycloak_url",
+      "value": ""
+    }
+  ]
+}
